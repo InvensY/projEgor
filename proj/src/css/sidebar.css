@@ -1,0 +1,824 @@
+/* src/css/sidebar.css */
+
+/* Основной контейнер сайдбара */
+.sidebar-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 350px;
+  background: white;
+  border-left: 1px solid #e0e0e0;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  transition: transform 0.3s ease;
+  display: flex;
+}
+
+.sidebar-panel.closed {
+  transform: translateX(100%);
+}
+
+.sidebar-panel.open {
+  transform: translateX(0);
+}
+
+/* Кнопка открытия/закрытия */
+.sidebar-toggle {
+  position: absolute;
+  left: -40px;
+  top: 20px;
+  width: 40px;
+  height: 40px;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-right: none;
+  border-radius: 4px 0 0 4px;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+  z-index: 1001;
+}
+
+.sidebar-toggle:hover {
+  background: #f8f9fa;
+}
+
+/* Содержимое сайдбара */
+.sidebar-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* Заголовок */
+.sidebar-header {
+  padding: 20px;
+  background: linear-gradient(135deg, #4361ee, #3a0ca3);
+  color: white;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.sidebar-header h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.sidebar-header p {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 0.9rem;
+}
+
+/* Кнопка назад */
+.back-button-container {
+  padding: 15px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.back-button {
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #666;
+  transition: all 0.2s;
+}
+
+.back-button:hover {
+  background: #e9ecef;
+  color: #333;
+}
+
+.selected-info {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* Вкладки */
+.sidebar-tabs {
+  display: flex;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e0e0e0;
+  flex-shrink: 0;
+}
+
+.tab-button {
+  flex: 1;
+  padding: 12px 8px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+  color: #666;
+  text-align: center;
+  border-bottom: 3px solid transparent;
+}
+
+.tab-button:hover {
+  background: #e9ecef;
+  color: #333;
+}
+
+.tab-button.active {
+  background: white;
+  border-bottom-color: #4361ee;
+  color: #4361ee;
+  font-weight: 600;
+}
+
+/* Поиск и фильтры */
+.search-container,
+.type-filter {
+  padding: 15px;
+  border-bottom: 1px solid #e0e0e0;
+  flex-shrink: 0;
+}
+
+.search-input,
+.type-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.search-input:focus,
+.type-select:focus {
+  outline: none;
+  border-color: #4361ee;
+  box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.1);
+}
+
+/* Контент вкладок */
+.tab-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Важно для скролла */
+}
+
+.loading-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #4361ee;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Списки */
+.list-header {
+  padding: 15px 15px 10px;
+  border-bottom: 1px solid #e0e0e0;
+  flex-shrink: 0;
+}
+
+.list-header h4 {
+  margin: 0;
+  color: #333;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hint {
+  font-size: 12px;
+  color: #666;
+  margin-top: 5px;
+  font-style: italic;
+}
+
+.scrollable-list {
+  flex: 1;
+  overflow-y: auto; /* Включаем вертикальный скролл */
+  padding: 10px;
+  min-height: 0; /* Важно для корректного скролла */
+}
+
+.empty-list {
+  padding: 40px 20px;
+  text-align: center;
+  color: #999;
+}
+
+/* Элементы списка */
+.list-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+  background: white;
+  position: relative;
+}
+
+.list-item:hover {
+  background: #f8f9fa;
+  border-color: #e0e0e0;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.list-item.selected {
+  background: #eef2ff;
+  border-color: #4361ee;
+}
+
+.item-marker {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-name {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-details {
+  display: block;
+  font-size: 12px;
+  color: #666;
+}
+
+.item-selected-indicator {
+  color: #4361ee;
+  font-weight: bold;
+  font-size: 16px;
+  margin-left: 8px;
+}
+
+/* Панель деталей */
+.details-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Важно для скролла */
+}
+
+.details-content {
+  flex: 1;
+  overflow-y: auto; /* Включаем скролл для деталей */
+  padding: 20px;
+}
+
+.city-details h3,
+.landmark-details h3 {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 1.5rem;
+}
+
+.details-grid {
+  display: grid;
+  gap: 15px;
+  margin-bottom: 25px;
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.detail-label {
+  color: #666;
+  font-weight: 500;
+}
+
+.detail-value {
+  color: #333;
+  font-weight: 600;
+  text-align: right;
+}
+
+.description-section {
+  margin-top: 25px;
+}
+
+.description-section h4 {
+  margin: 0 0 10px 0;
+  color: #333;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #444;
+  margin: 0;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+/* Панель статистики */
+.statistics-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+  padding: 0 20px;
+  flex-shrink: 0;
+}
+
+.stat-item {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 15px;
+  text-align: center;
+  border: 1px solid #e0e0e0;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #4361ee;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #666;
+}
+
+.stats-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0 20px;
+}
+
+.stats-details h5 {
+  margin: 0 0 15px 0;
+  color: #333;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.type-list-scrollable {
+  flex: 1;
+  overflow-y: auto;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 10px;
+  background: #f8f9fa;
+}
+
+.type-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+.type-item:last-child {
+  border-bottom: none;
+}
+
+.type-name-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.type-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.type-name {
+  color: #333;
+}
+
+.type-count {
+  color: #4361ee;
+  font-weight: 600;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .sidebar-panel {
+    width: 100%;
+    max-width: 350px;
+  }
+  
+  .sidebar-toggle {
+    left: -35px;
+  }
+}
+/* Добавьте эти стили в существующий sidebar.css */
+
+/* Основные исправления для скролла */
+.sidebar-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+}
+
+.tab-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0; /* Важно для Firefox */
+}
+
+/* Списки */
+.cities-list,
+.landmarks-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.scrollable-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  -webkit-overflow-scrolling: touch; /* Плавный скролл на iOS */
+}
+
+/* Панель деталей */
+.details-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.details-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Панель статистики */
+.statistics-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.stats-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.type-list-scrollable {
+  flex: 1;
+  overflow-y: auto;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 10px;
+  background: #f8f9fa;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Улучшения для скролла */
+.scrollable-list::-webkit-scrollbar,
+.details-content::-webkit-scrollbar,
+.type-list-scrollable::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollable-list::-webkit-scrollbar-track,
+.details-content::-webkit-scrollbar-track,
+.type-list-scrollable::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.scrollable-list::-webkit-scrollbar-thumb,
+.details-content::-webkit-scrollbar-thumb,
+.type-list-scrollable::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.scrollable-list::-webkit-scrollbar-thumb:hover,
+.details-content::-webkit-scrollbar-thumb:hover,
+.type-list-scrollable::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+.item-actions {
+  margin-left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.route-action-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  color: #4caf50;
+}
+
+.route-action-btn:hover {
+  background: rgba(76, 175, 80, 0.1);
+}
+
+.item-selected-indicator {
+  color: #007bff;
+  font-weight: bold;
+  font-size: 14px;
+  margin-left: 4px;
+}
+
+/* Детальная информация - заголовок с кнопками */
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.details-header h3 {
+  margin: 0;
+  flex: 1;
+  min-width: 200px;
+}
+
+.details-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.route-details-btn {
+  padding: 8px 16px;
+  background: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+.route-details-btn:hover:not(:disabled) {
+  background: #43a047;
+}
+
+.route-details-btn:disabled {
+  background: #cccccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Блок информации о маршруте */
+.route-details {
+  margin-top: 25px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  border: 1px solid #dee2e6;
+}
+
+.route-details h4 {
+  margin: 0 0 15px 0;
+  color: #2e7d32;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.route-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.route-info-item {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.route-info-item:last-child {
+  border-bottom: none;
+}
+
+.route-label {
+  font-size: 12px;
+  color: #666;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.route-value {
+  font-size: 14px;
+  color: #333;
+  font-weight: 600;
+}
+
+.clear-route-btn {
+  width: 100%;
+  padding: 10px;
+  background: #f44336;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.clear-route-btn:hover {
+  background: #e53935;
+}
+
+/* Блок местоположения пользователя */
+.user-location-info {
+  margin-top: 20px;
+  padding: 15px;
+  background: #e3f2fd;
+  border-radius: 10px;
+  border: 1px solid #bbdefb;
+}
+
+.user-location-info h4 {
+  margin: 0 0 12px 0;
+  color: #1565c0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.location-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.location-label {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.location-value {
+  font-size: 14px;
+  color: #333;
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+}
+
+/* Секция определения местоположения */
+.locate-user-section {
+  margin-top: 25px;
+  padding: 20px;
+  background: #fff8e1;
+  border-radius: 10px;
+  border: 1px solid #ffecb3;
+  text-align: center;
+}
+
+.locate-user-section p {
+  margin: 0 0 15px 0;
+  color: #ff9800;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.locate-user-btn {
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #ff9800, #f57c00);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 4px rgba(255, 152, 0, 0.2);
+}
+
+.locate-user-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(255, 152, 0, 0.3);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .details-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .details-actions {
+    justify-content: flex-start;
+  }
+  
+  .route-info-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .route-details-btn,
+  .locate-user-btn,
+  .clear-route-btn {
+    width: 100%;
+  }
+}
